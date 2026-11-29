@@ -24,8 +24,8 @@ export default function About() {
           </p>
           <p>
             Today I'm a Senior Software Engineer at OpenText, owning a large enterprise data platform end to end: Node.js
-            APIs and Redis caching underneath, a fast, accessible interface on top, and AI tooling that cuts repetitive
-            coding time. Before that I led a team of 6 at Bajaj Finserv on modules used by over 110 million people.
+            APIs and Redis caching underneath, a fast, accessible interface on top, with AI coding tools in my daily workflow.
+            Before that I led a team of 6 at Bajaj Finserv on modules used by over 110 million people.
           </p>
           <ul className="strengths" aria-label="Areas of strength">
             {strengths.map((s) => (

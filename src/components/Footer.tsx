@@ -4,6 +4,7 @@ import ExternalLink from './ExternalLink';
 import Icon from './icons';
 import Logo from './Logo';
 import MagneticLink from './MagneticLink';
+import { navIcons } from '../lib/navIcons';
 
 export default function Footer() {
   const toast = useToast();
@@ -25,7 +26,7 @@ export default function Footer() {
         <div className="footer__cta glass">
           <div>
             <h2>Let's stay connected.</h2>
-            <p>I'm open to new full-time roles in senior full-stack engineering, tech lead and forward deployed engineering. A short note is all it takes to start.</p>
+            <p>I'm open to new full-time senior full-stack and tech lead roles. A short note is all it takes to start.</p>
           </div>
           <div className="footer__actions">
             <MagneticLink className="btn btn--primary" href={`mailto:${profile.email}`}><Icon name="mail" size={18} />Email me</MagneticLink>
@@ -47,26 +48,27 @@ export default function Footer() {
           <nav aria-label="Footer">
             <p className="footer__title">Explore</p>
             <ul>
-              {navLinks.map(([id, label]) => <li key={id}><a className="ulink" href={`#${id}`}>{label}</a></li>)}
-              <li><a className="ulink" href="#contact">Contact</a></li>
+              {navLinks.map(([id, label]) => (
+                <li key={id}><a className="flink" href={`#${id}`}><Icon name={navIcons[id] ?? 'arrow'} size={16} /><span className="ulink">{label}</span></a></li>
+              ))}
             </ul>
           </nav>
           <div>
             <p className="footer__title">Get in touch</p>
             <ul>
-              <li><a className="ulink" href={`mailto:${profile.email}`}>{profile.email}</a></li>
-              <li><a className="ulink" href={`tel:${profile.tel}`}>{profile.phone}</a></li>
-              <li><ExternalLink className="ulink" href={profile.whatsapp}>WhatsApp</ExternalLink></li>
-              {profile.calendar && <li><ExternalLink className="ulink" href={profile.calendar}>Book a 15-min call</ExternalLink></li>}
+              <li><a className="flink" href={`mailto:${profile.email}`}><Icon name="mail" size={16} /><span className="ulink">{profile.email}</span></a></li>
+              <li><a className="flink" href={`tel:${profile.tel}`}><Icon name="phone" size={16} /><span className="ulink">{profile.phone}</span></a></li>
+              <li><ExternalLink className="flink" href={profile.whatsapp}><Icon name="chat" size={16} /><span className="ulink">WhatsApp</span></ExternalLink></li>
+              {profile.calendar && <li><ExternalLink className="flink" href={profile.calendar}><Icon name="calendar" size={16} /><span className="ulink">Book a 15-min call</span></ExternalLink></li>}
             </ul>
           </div>
           <div>
             <p className="footer__title">Elsewhere</p>
             <ul>
-              <li><ExternalLink className="ulink" href={profile.linkedin}>LinkedIn</ExternalLink></li>
-              {profile.github && <li><ExternalLink className="ulink" href={profile.github}>GitHub</ExternalLink></li>}
-              {profile.resume && <li className="print-hide"><a className="ulink" href={profile.resume} download="Hitesh_Chaudhari_Resume.pdf">Resume (PDF)</a></li>}
-              <li className="print-hide"><button type="button" className="ulink" onClick={share}>Share this site</button></li>
+              <li><ExternalLink className="flink" href={profile.linkedin}><Icon name="linkedin" size={16} /><span className="ulink">LinkedIn</span></ExternalLink></li>
+              {profile.github && <li><ExternalLink className="flink" href={profile.github}><Icon name="github" size={16} /><span className="ulink">GitHub</span></ExternalLink></li>}
+              {profile.resume && <li className="print-hide"><a className="flink" href={profile.resume} download="Hitesh_Chaudhari_Resume.pdf"><Icon name="file" size={16} /><span className="ulink">Resume (PDF)</span></a></li>}
+              <li className="print-hide"><button type="button" className="flink" onClick={share}><Icon name="share" size={16} /><span className="ulink">Share this site</span></button></li>
             </ul>
           </div>
         </div>

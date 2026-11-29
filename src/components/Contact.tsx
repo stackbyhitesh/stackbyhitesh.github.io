@@ -122,7 +122,7 @@ export default function Contact() {
       <div className="contact">
         <Reveal>
           <h2>Let's build something great.</h2>
-          <p className="contact__lede">I'm open to new full-time roles in senior full-stack engineering, tech lead and forward deployed engineering. Tell me about the role and your team, or reach me directly:</p>
+          <p className="contact__lede">I'm open to new full-time senior full-stack and tech lead roles. Tell me about the role and your team, or reach me directly:</p>
           <div className="tag-list">{topics.map((t) => <span key={t}>{t}</span>)}</div>
           <div className="links">
             <button type="button" className="linkrow" onClick={copyEmail}><LinkRow icon="mail" title={profile.email} action={copyLabel} /></button>

@@ -1,5 +1,5 @@
 // All website content lives here. Edit this file to update the site.
-import type { Achievement, HeroCopy, Job, Pair, Profile, Project, Service, SkillGroup, Stat, Testimonial } from './types';
+import type { Achievement, Degree, Step, HeroCopy, Job, Pair, Profile, Project, Service, SkillGroup, Stat, Testimonial } from './types';
 
 export const profile: Profile = {
   name: 'Hitesh Chaudhari',
@@ -27,7 +27,6 @@ export const profile: Profile = {
 export const roles: string[] = [
   'Full-Stack Senior Software Engineer',
   'Tech Lead',
-  'Forward Deployed Engineer',
   'AI-assisted developer',
 ];
 
@@ -68,8 +67,8 @@ export const companies: string[] = ['OpenText', 'Bajaj Finserv', 'Chetu India', 
 export const services: Service[] = [
   { icon: '⚡', title: 'Performance engineering', text: 'Multi-layer caching, query tuning and smooth rendering of large datasets.', result: 'Up to 18% faster API responses' },
   { icon: '👥', title: 'Tech leadership', text: 'Architecture decisions, sprint planning, code reviews and mentoring.', result: '6 engineers led, 20+ releases' },
-  { icon: '🤝', title: 'Forward deployed delivery', text: 'Turning enterprise customer needs into working integrations.', result: 'Stripe, Razorpay, Bajaj Pay, SSO' },
-  { icon: '🤖', title: 'AI-assisted development', text: 'Custom Copilot coding agents and RAG-based internal tooling.', result: '25% less boilerplate time' },
+  { icon: '🤝', title: 'Payments and sign-in', text: 'Secure payment and single sign-on integrations in enterprise and fintech products.', result: 'Stripe, Razorpay, Bajaj Pay, SSO' },
+  { icon: '🤖', title: 'AI-assisted development', text: 'I use AI coding tools such as GitHub Copilot every day to write, review and test code faster, and I review everything that ships.', result: 'Faster delivery, same quality bar' },
 ];
 
 // Experience counter is calculated automatically (see src/lib/experience.js).
@@ -83,11 +82,11 @@ export const jobs: Job[] = [
   {
     company: 'OpenText', role: 'Senior Software Engineer', meta: 'Enterprise data platform · Full-stack',
     period: 'Nov 2025 – Present', start: '2025-11', now: true,
-    summary: 'I own a large enterprise data platform end to end, from Node.js APIs and Redis caching to a smooth user interface, and I build AI tools that help the team write code faster.',
+    summary: 'I own a large enterprise data platform end to end, from Node.js APIs and Redis caching to a smooth user interface.',
     results: [
       { value: '−18%', label: 'API response time' },
       { value: '35K+', label: 'records shown smoothly' },
-      { value: '−25%', label: 'repetitive coding time' },
+      { value: 'Node.js', label: 'REST APIs and microservices' },
       { value: '85%+', label: 'automated test coverage' },
     ],
     points: [
@@ -95,10 +94,9 @@ export const jobs: Job[] = [
       'Made the platform load data up to 18% faster by caching results on the server (Redis) and in the browser.',
       'Fixed a screen that froze when showing 35,000+ records. It now stays smooth (using virtual scrolling, lazy loading and delayed input handling).',
       'Rebuilt key screens with Material UI and Tailwind CSS for a consistent, more accessible look.',
-      "Built an AI coding assistant inside VS Code (GitHub Copilot) that follows the team's coding rules, and an internal AI tool (RAG) that cut repetitive coding time by 25%.",
       'Keep the whole stack reliable, with 85%+ automated test coverage, CI/CD pipelines and regular code reviews.',
     ],
-    tags: ['Node.js', 'REST APIs', 'Microservices', 'Redis', 'MUI', 'Tailwind', 'Copilot Agent', 'RAG'],
+    tags: ['Node.js', 'REST APIs', 'Microservices', 'Redis', 'MUI', 'Tailwind', 'Virtual scroll'],
   },
   {
     company: 'Bajaj Finserv', role: 'Tech Lead', meta: 'Fintech · Full-stack',
@@ -167,40 +165,125 @@ export const jobs: Job[] = [
   },
 ];
 
-export const steps: Pair[] = [
-  ['Understand', 'Translate customer and business requirements into a clear technical scope.'],
-  ['Design', 'Plan scalable architecture and make the right trade-offs early.'],
-  ['Build', 'Ship full-stack features with code reviews and 85%+ unit test coverage.'],
-  ['Optimize', 'Fix caching, queries and rendering based on measured results.'],
-  ['Support', 'Own CI/CD and production issues, and mentor the team.'],
+export const steps: Step[] = [
+  {
+    title: 'Understand', icon: 'users', text: 'Turn customer and business needs into a clear technical scope.',
+    does: ['Translate business requirements into a clear technical scope', 'Work with stakeholders across the whole feature lifecycle', 'Plan sprints and break the work into deliverable pieces'],
+    proof: { value: '6', label: 'engineers I planned sprints and delivery for', where: 'Bajaj Finserv' },
+  },
+  {
+    title: 'Design', icon: 'layers', text: 'Plan a scalable architecture and make the right trade-offs early.',
+    does: ['Choose the architecture and design patterns before building', 'Design microservices in Node.js with clean contracts between backend and UI', 'Split large frontends into micro frontends with Module Federation'],
+    proof: { value: '1', label: 'codebase for the micro frontends, a Tech Titan Award', where: 'Bajaj Finserv' },
+  },
+  {
+    title: 'Build', icon: 'code', text: 'Ship full-stack features with code reviews and automated tests.',
+    does: ['Deliver features end to end: services, APIs, database and UI', 'Review code in a structured way and follow test-driven development', 'Keep unit test coverage high on every change'],
+    proof: { value: '85%+', label: 'unit test coverage kept across the stack', where: 'OpenText' },
+  },
+  {
+    title: 'Optimize', icon: 'bolt', text: 'Fix caching, queries and rendering based on measured results.',
+    does: ['Add caching in the browser and in Redis', 'Tune database queries and indexes', 'Use virtual scroll, lazy loading and debounced input for big screens'],
+    proof: { value: '−18%', label: 'average API response time', where: 'OpenText' },
+  },
+  {
+    title: 'Support', icon: 'shield', text: 'Own CI/CD and production issues, and mentor the team.',
+    does: ['Build and maintain CI/CD pipelines', 'Resolve production issues quickly', 'Mentor engineers and set good practices through code reviews'],
+    proof: { value: '20+', label: 'production releases with minimal defects', where: 'Bajaj Finserv' },
+  },
 ];
 
 export const projects: Project[] = [
-  { slug: 'caching', big: '−18%', title: 'Multi-layer caching', text: 'Frontend and Redis caching on a high-volume enterprise platform, cutting average API response time by up to 18%.', tags: ['Redis', 'Node.js', 'Performance'], categories: ['Performance', 'Backend'] },
-  { slug: 'rag', big: '−25%', title: 'RAG code assistant', text: 'An internal assistant built with prompt engineering that cut boilerplate development time by 25%, plus a custom Copilot agent that follows team conventions.', tags: ['RAG', 'LLM', 'Copilot'], categories: ['AI'] },
-  { slug: 'large-data', big: '35K+', title: 'Smooth large-data UI', text: 'Virtual scroll, lazy loading and debounced input removed a page-freezing issue when rendering 35K+ records.', tags: ['Frontend', 'MUI', 'Tailwind'], categories: ['Performance', 'Frontend'] },
-  { slug: 'crm', big: 'CRM', title: 'Engineering CRM', text: 'Built from scratch on Node.js with a frontend UI: sprint tracking, workflow automation and reporting. Adopted by the whole team.', tags: ['Node.js', 'Automation', 'Reporting'], categories: ['Frontend', 'Backend'] },
-  { slug: 'offline', big: 'Offline', title: 'Offline-first mobile app', text: 'Cross-platform Ionic app with a Node.js backend, local persistence and background sync for unreliable networks.', tags: ['Ionic', 'iOS / Android', 'Sync'], categories: ['Mobile', 'Backend'] },
-  { slug: 'payments', big: 'Pay', title: 'Payments and SSO', text: 'Secure integrations of Bajaj Pay SDK, Stripe and Razorpay, with OAuth 2.0, JWT and SSO-based authentication.', tags: ['Stripe', 'Razorpay', 'SSO'], categories: ['Backend', 'Payments'] },
+  {
+    slug: 'caching', title: 'Multi-layer caching',
+    text: 'Faster API responses on a high-volume enterprise data platform, using caching in the browser and in Redis.',
+    companies: ['OpenText'], period: 'Nov 2025 – Present',
+    big: '−18%', bigLabel: 'average API response time', visual: 'caching',
+    challenge: 'Cut API response times on a high-volume enterprise data platform used by global customers.',
+    approach: 'Designed a multi-layer caching strategy: Redis on the backend and caching in the browser, along with query and index tuning.',
+    outcome: 'Average API response time down by up to 18%, the largest gain across my recent roles.',
+    tags: ['Redis', 'Node.js', 'REST APIs', 'Performance'], categories: ['Performance', 'Backend'],
+  },
+  {
+    slug: 'large-data', title: 'Smooth UI for 35K+ records',
+    text: 'A data screen that stays responsive however many records it has to show.',
+    companies: ['OpenText'], period: 'Nov 2025 – Present',
+    big: '35K+', bigLabel: 'records rendered smoothly', visual: 'virtual-list',
+    challenge: 'A page froze when it had to show 35K+ records.',
+    approach: 'Virtual scrolling draws only the rows in view. Lazy loading and debounced input keep everything else light.',
+    outcome: 'The page stays smooth with 35K+ records and the freezing issue is gone.',
+    tags: ['Frontend', 'MUI', 'Tailwind', 'Virtual scroll'], categories: ['Performance', 'Frontend'],
+  },
+  {
+    slug: 'micro-frontends', title: 'Micro frontends with one codebase',
+    text: 'The frontend of a large fintech platform, split into modules that load through Module Federation.',
+    companies: ['Bajaj Finserv'], period: 'Mar 2023 – Nov 2025',
+    big: 'Award', bigLabel: 'Tech Titan Award, Bajaj Finance', visual: 'microfrontends',
+    challenge: 'Structure the frontend of a large fintech platform as micro frontends.',
+    approach: 'Adopted Module Federation with a single codebase for the frontend.',
+    outcome: 'Recognised with the Tech Titan Award for Module Federation and a single codebase.',
+    tags: ['Module Federation', 'Angular', 'React', 'CI/CD'], categories: ['Frontend'],
+  },
+  {
+    slug: 'crm', title: 'Engineering CRM',
+    text: 'An internal tool that gives the team one place for sprint tracking, workflow automation and reporting.',
+    companies: ['Bajaj Finserv'], period: 'Mar 2023 – Nov 2025',
+    big: 'Team-wide', bigLabel: 'adoption', visual: 'crm',
+    challenge: 'Give the engineering team one place to track sprints and automate workflow steps.',
+    approach: 'Designed and built it from scratch: a Node.js backend and a web UI covering sprint tracking, workflow automation and reporting.',
+    outcome: 'Adopted by the whole team.',
+    tags: ['Node.js', 'Automation', 'Reporting'], categories: ['Frontend', 'Backend'],
+  },
+  {
+    slug: 'offline', title: 'Offline-first mobile app',
+    text: 'A cross-platform app that keeps working when the network does not.',
+    companies: ['Chetu India'], period: 'Oct 2021 – Mar 2023',
+    big: 'Offline', bigLabel: 'iOS and Android app that syncs later', visual: 'offline',
+    challenge: 'Keep a mobile app usable on unreliable networks.',
+    approach: 'An Ionic app for iOS and Android with a Node.js backend, local persistence and background sync.',
+    outcome: 'The app keeps working without internet and syncs when the connection returns.',
+    tags: ['Ionic', 'iOS / Android', 'Node.js', 'Sync'], categories: ['Mobile', 'Backend'],
+  },
+  {
+    slug: 'payments', title: 'Payments and single sign-on',
+    text: 'Secure billing and sign-in, built into three different products.',
+    companies: ['Bajaj Finserv', 'Chetu India', 'VPGP (EasyNow)'], period: '2019 – 2025',
+    big: '3', bigLabel: 'payment providers integrated', visual: 'payments',
+    challenge: 'Take secure payments and single sign-on live in enterprise and fintech products.',
+    approach: 'Bajaj Pay SDK and SSO at Bajaj Finserv, Stripe with OAuth 2.0 and JWT at Chetu, and Razorpay billing and subscriptions at EasyNow.',
+    outcome: 'Secure online billing and sign-in shipped at three companies.',
+    tags: ['Bajaj Pay SDK', 'Stripe', 'Razorpay', 'SSO', 'OAuth 2.0', 'JWT'], categories: ['Backend', 'Payments'],
+  },
+  {
+    slug: 'subscription-crm', title: 'Subscription CRM',
+    text: 'A customer-management system where what each customer can use depends on their plan.',
+    companies: ['VPGP (EasyNow)'], period: 'Apr 2019 – Jun 2021',
+    big: 'CRM', bigLabel: 'built from scratch', visual: 'rbac',
+    challenge: 'Automate customer workflows and give each customer plan its own level of access.',
+    approach: 'A full-stack CRM on Node.js with role-based access control (RBAC), subscription-based logins, a user portfolio module and JWT authentication.',
+    outcome: 'Features unlock by customer plan, and automated workflows reduce manual effort.',
+    tags: ['Node.js', 'RBAC', 'JWT', 'Razorpay', 'DB indexing'], categories: ['Backend', 'Frontend', 'Payments'],
+  },
 ];
 
 export const marquee: string[][] = [
   ['React', 'Angular', 'Next.js', 'TypeScript', 'Node.js', 'PWA', 'Tailwind CSS', 'Material UI', 'GraphQL', 'Microservices'],
-  ['Redis', 'PostgreSQL', 'MongoDB', 'AWS', 'Azure', 'Docker', 'Kubernetes', 'RAG', 'LangChain', 'Copilot Agents', 'OAuth 2.0'],
+  ['Redis', 'PostgreSQL', 'MongoDB', 'AWS', 'Azure', 'Docker', 'Kubernetes', 'OAuth 2.0', 'GitHub Copilot'],
 ];
 
 export const skillGroups: SkillGroup[] = [
   { title: 'Frontend', tags: ['React', 'Angular', 'Next.js', 'TypeScript', 'RxJS', 'NgRx', 'Redux Toolkit', 'Module Federation'] },
   { title: 'Backend and APIs', tags: ['Node.js', 'REST', 'GraphQL', 'Microservices'] },
-  { title: 'AI-assisted development', tags: ['Copilot Agent mode', 'RAG', 'Vector DB', 'LangChain', 'LlamaIndex', 'OpenAI API', 'Anthropic API'] },
+  { title: 'AI-assisted development', tags: ['GitHub Copilot', 'AI-assisted coding'] },
   { title: 'Data and cloud', tags: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'AWS', 'Azure', 'Docker', 'Kubernetes'] },
   { title: 'Payments and security', tags: ['Stripe', 'Razorpay', 'Bajaj Pay SDK', 'OAuth 2.0', 'JWT', 'SSO'] },
   { title: 'Quality and delivery', tags: ['Jasmine', 'Karma', 'Cypress', 'TDD', 'SonarQube', 'CI/CD', 'Agile'] },
 ];
 
-export const education: Pair[] = [
-  ['MSc, Information Technology', 'University of Mumbai · 2019–2021'],
-  ['BSc, Information Technology', 'Patkar College, University of Mumbai · 2015–2018'],
+// Listed oldest first: the section reads as a path from the bachelor's degree to the master's.
+export const education: Degree[] = [
+  { degree: 'Bachelor of Science', abbr: 'BSc', field: 'Information Technology', college: 'Patkar College', university: 'University of Mumbai', startYear: 2015, endYear: 2018 },
+  { degree: 'Master of Science', abbr: 'MSc', field: 'Information Technology', university: 'University of Mumbai', startYear: 2019, endYear: 2021 },
 ];
 
 // Image for each award: add a file named after the slug to src/assets/achievements (for example prodigy.jpg).
@@ -233,7 +316,7 @@ export const strengths: string[] = [
   'Scalable application architecture',
   'Performance optimization',
   'Technical leadership',
-  'AI integrations',
+  'AI-assisted development',
 ];
 
 // Shown as small tags in the contact section.

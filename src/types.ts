@@ -1,4 +1,5 @@
 /** Shared types for the content in `src/data.ts`. */
+import type { IconName } from './components/icons';
 
 export interface Profile {
   name: string;
@@ -76,15 +77,56 @@ export interface Job {
   tags: string[];
 }
 
+/** Which small diagram is drawn on a project card. See components/ProjectVisual.tsx. */
+export type ProjectVisualKind = 'caching' | 'virtual-list' | 'microfrontends' | 'crm' | 'offline' | 'payments' | 'rbac';
+
 export interface Project {
   /** Short id, used for the link to this project (#project-<slug>). */
-  slug?: string;
-  big: string;
+  slug: string;
   title: string;
+  /** One or two sentences: what it is. */
   text: string;
+  /** Employer name(s) exactly as in `jobs`, so the matching logo is shown. */
+  companies: string[];
+  /** For example "Nov 2025 – Present". */
+  period: string;
+  /** The headline result, for example "−18%". */
+  big: string;
+  /** What the headline result measures, for example "average API response time". */
+  bigLabel: string;
+  visual: ProjectVisualKind;
+  /** The three parts shown under "How it came together". */
+  challenge: string;
+  approach: string;
+  outcome: string;
   tags: string[];
   /** Used by the filter buttons in the Projects section. A project can be in several categories. */
   categories: string[];
+}
+
+export interface Degree {
+  /** Full name, for example "Master of Science". */
+  degree: string;
+  /** Short form, for example "MSc". */
+  abbr: string;
+  field: string;
+  /** College or school, when it differs from the university. */
+  college?: string;
+  university: string;
+  startYear: number;
+  endYear: number;
+}
+
+export interface Step {
+  title: string;
+  /** One sentence: what this stage is for. */
+  text: string;
+  /** Name of an icon from components/icons.tsx. */
+  icon: IconName;
+  /** What I actually do in this stage. */
+  does: string[];
+  /** One number from my work that shows this stage in practice. */
+  proof: { value: string; label: string; where: string };
 }
 
 export interface SkillGroup {

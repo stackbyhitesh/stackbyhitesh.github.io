@@ -2,9 +2,10 @@ import Tag from './TechIcon';
 import Reveal from './Reveal';
 import Section, { SectionHead } from './Section';
 import { jobs } from '../data';
+import { companyLogo } from '../lib/companyLogos';
 import { formatDuration, getExperience, jobId, monthsBetween } from '../lib/experience';
 
-/** "Bajaj Finserv" -> "BF", "VPGP (EasyNow)" -> "VP", "OpenText" -> "OT". A plain monogram stands in for company logos. */
+/** "Bajaj Finserv" -> "BF", "VPGP (EasyNow)" -> "VP", "OpenText" -> "OT". Used only when a company has no logo in src/lib/companyLogos.ts. */
 function initials(company: string): string {
   const words = company.replace(/\(.*\)/, '').trim().split(/\s+/);
   if (words.length > 1) return words.slice(0, 2).map((w) => w[0]).join('').toUpperCase();
@@ -29,7 +30,11 @@ export default function Experience() {
               <span className={`tl__dot${job.now ? ' tl__dot--now' : ''}`} aria-hidden="true" />
               <article className="tl__card glass">
                 <header className="tl__head">
-                  <span className="tl__logo" aria-hidden="true">{initials(job.company)}</span>
+                  <span className="tl__logo" aria-hidden="true">
+                    {companyLogo(job.company)
+                      ? <img src={companyLogo(job.company)} alt="" width={46} height={46} loading="lazy" decoding="async" />
+                      : initials(job.company)}
+                  </span>
                   <div className="tl__who">
                     <h3>{job.company}</h3>
                     <p>{job.role}{job.meta ? `, ${job.meta}` : ''}</p>

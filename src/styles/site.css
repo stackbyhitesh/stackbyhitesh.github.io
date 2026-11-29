@@ -110,7 +110,7 @@ textarea.field { min-height: 132px; resize: vertical; line-height: 1.55; }
 .footer__cta p { margin-top: 14px; max-width: 52ch; color: var(--muted); }
 .footer__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .footer__grid { display: grid; gap: 32px 40px; padding-block: clamp(36px, 5vw, 64px) clamp(28px, 4vw, 44px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-@media (min-width: 56.25rem) { .footer__grid { grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 56.25rem) { .footer__grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, .85fr) minmax(0, 1.25fr) minmax(0, .85fr); } }
 .footer__brand { grid-column: 1 / -1; }
 @media (min-width: 56.25rem) { .footer__brand { grid-column: auto; } }
 .footer__brand .brand { font-size: 1.35rem; }
@@ -121,6 +121,8 @@ textarea.field { min-height: 132px; resize: vertical; line-height: 1.55; }
 .footer__grid li { min-width: 0; overflow-wrap: anywhere; }
 .footer__grid a, .footer__grid button { color: var(--muted); transition: color .25s, background-size .4s var(--ease); }
 .footer__grid a:hover, .footer__grid button:hover { color: var(--ink); }
+.flink { display: inline-flex; align-items: center; gap: 10px; text-align: left; }
+.flink svg { flex: none; color: var(--accent); opacity: .85; }
 .footer__base { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-top: 22px; border-top: 1px solid var(--line); font-size: .86rem; color: var(--faint); }
 .footer__top { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); transition: color .25s; }
 .footer__up { transition: transform .4s var(--ease); }

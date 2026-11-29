@@ -32,11 +32,11 @@ export const buildJsonLd = (site: string) => {
           '@type': 'Occupation',
           name: 'Software Engineer',
           occupationLocation: { '@type': 'City', name: 'Bengaluru' },
-          skills: 'React, Next.js, Angular, Node.js, TypeScript, REST APIs, GraphQL, microservices, Redis, AWS, performance engineering, RAG',
+          skills: 'React, Next.js, Angular, Node.js, TypeScript, REST APIs, GraphQL, microservices, Redis, AWS, performance engineering',
         },
         knowsAbout: [
           'Software engineering', 'Full-stack development', 'React', 'Next.js', 'Angular', 'Node.js', 'TypeScript',
-          'REST APIs', 'GraphQL', 'Microservices', 'Performance engineering', 'AI-assisted development', 'Retrieval-augmented generation',
+          'REST APIs', 'GraphQL', 'Microservices', 'Performance engineering', 'AI-assisted development',
         ],
         sameAs: ['https://linkedin.com/in/eng-hitesh-chaudhari', 'https://stackbyhitesh.github.io/'],
       },

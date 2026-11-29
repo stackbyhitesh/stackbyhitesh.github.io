@@ -4,6 +4,7 @@ import { useScrollSpy } from '../hooks';
 import { useTheme } from '../context/ThemeContext';
 import Icon from './icons';
 import Logo from './Logo';
+import { navIcons } from '../lib/navIcons';
 
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.userAgent);
 
@@ -36,7 +37,7 @@ export default function Nav({ onOpenPalette }: Props) {
         </a>
         <ul className="nav__links">
           {navLinks.map(([id, label]) => (
-            <li key={id}><a href={`#${id}`} aria-current={active === id ? 'true' : undefined}>{label}</a></li>
+            <li key={id}><a href={`#${id}`} aria-current={active === id ? 'true' : undefined}><Icon name={navIcons[id] ?? 'arrow'} size={16} />{label}</a></li>
           ))}
         </ul>
         <div className="nav__tools">
@@ -45,8 +46,8 @@ export default function Nav({ onOpenPalette }: Props) {
             <button type="button" aria-label="Dark theme" aria-pressed={theme === 'dark'} onClick={() => set('dark')}><Icon name="moon" size={16} /></button>
           </div>
           {profile.resume && (
-            <a className="btn btn--soft btn--sm nav__resume" href={profile.resume} download="Hitesh_Chaudhari_Resume.pdf">
-              Download Resume<Icon name="download" size={16} />
+            <a className="btn btn--soft btn--sm nav__resume" aria-label="Download resume" href={profile.resume} download="Hitesh_Chaudhari_Resume.pdf">
+              <span className="nav__resume-label">Download Resume</span><Icon name="download" size={16} />
             </a>
           )}
           <button type="button" className="icon-btn nav__menu-btn" aria-label="Menu" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((o) => !o)}>
@@ -56,12 +57,12 @@ export default function Nav({ onOpenPalette }: Props) {
       </nav>
       <div id="mobile-menu" className="mobile-menu" data-open={open}>
         {navLinks.map(([id, label]) => (
-          <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined} onClick={() => setOpen(false)}>{label}</a>
+          <a key={id} href={`#${id}`} aria-current={active === id ? 'true' : undefined} onClick={() => setOpen(false)}><span className="mobile-menu__label"><Icon name={navIcons[id] ?? 'arrow'} size={18} />{label}</span></a>
         ))}
         {profile.resume && (
-          <a href={profile.resume} download="Hitesh_Chaudhari_Resume.pdf" onClick={() => setOpen(false)}>Download Resume <small>PDF</small></a>
+          <a href={profile.resume} download="Hitesh_Chaudhari_Resume.pdf" onClick={() => setOpen(false)}><span className="mobile-menu__label"><Icon name="download" size={18} />Download Resume</span> <small>PDF</small></a>
         )}
-        <button type="button" onClick={() => { setOpen(false); onOpenPalette(); }}>Search and shortcuts <small>{isMac ? '⌘' : 'Ctrl'} K</small></button>
+        <button type="button" onClick={() => { setOpen(false); onOpenPalette(); }}><span className="mobile-menu__label"><Icon name="search" size={18} />Search and shortcuts</span> <small>{isMac ? '⌘' : 'Ctrl'} K</small></button>
       </div>
     </header>
   );
