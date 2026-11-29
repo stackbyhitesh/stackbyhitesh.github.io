@@ -4,7 +4,10 @@ import Reveal, { stagger } from './Reveal';
 import Section, { SectionHead } from './Section';
 import Trust from './Trust';
 import { badges, profile, services, strengths } from '../data';
+import { badges, profile, services, strengths } from '../data';
 import { getExperience } from '../lib/experience';
+
+const SERVICE_ICONS = ['bolt', 'users', 'shield', 'code'] as const;
 
 const SERVICE_ICONS = ['bolt', 'users', 'shield', 'code'] as const;
 
@@ -12,6 +15,7 @@ export default function About() {
   const experience = getExperience();
   return (
     <Section id="about">
+      <SectionHead title="Full-stack delivery, with a performance mindset" lead="Who I am and how I work" />
       <SectionHead title="Full-stack delivery, with a performance mindset" lead="Who I am and how I work" />
       <div className="about">
         <Reveal as="aside" className="about__photo">
