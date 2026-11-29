@@ -5,9 +5,8 @@
 .nav__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: var(--max); height: 72px; margin-inline: auto; padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right)); }
 
 .brand { display: inline-flex; align-items: center; gap: 14px; font-weight: 600; font-size: 1.02rem; letter-spacing: -.012em; white-space: nowrap; }
-.brand__logo { flex: none; color: var(--ink); filter: drop-shadow(0 6px 10px rgba(23, 40, 30, .1)); }
-.logo__tile { fill: var(--glass-strong); stroke: var(--line); stroke-width: 1; }
-.logo__mark { fill: var(--ink); }
+.brand__logo { flex: none; filter: drop-shadow(0 6px 10px rgba(23, 40, 30, .14)); }
+.logo__tile { fill: var(--accent); stroke: var(--accent); }
 .brand__last { font-weight: 500; }
 @media (max-width: 28rem) { .nav .brand__last { display: none; } }
 
