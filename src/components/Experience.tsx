@@ -46,21 +46,25 @@ export default function Experience() {
                   </p>
                 </header>
                 <p className="tl__summary">{job.summary}</p>
-                <ul className="tl__results" aria-label="Impact">
-                  {job.results.map((r) => (
-                    <li key={r.value + r.label}><strong>{r.value}</strong><span>{r.label}</span></li>
-                  ))}
-                </ul>
-                <ul className="tl__points" aria-label="Key contributions">
-                  {job.points.slice(0, VISIBLE_POINTS).map((p) => <li key={p}>{p}</li>)}
-                </ul>
-                {rest.length > 0 && (
-                  <details className="tl__more">
-                    <summary>Show {rest.length} more contribution{rest.length > 1 ? 's' : ''}</summary>
-                    <ul className="tl__points">{rest.map((p) => <li key={p}>{p}</li>)}</ul>
-                  </details>
-                )}
-                <div className="tag-list">{job.tags.map((t) => <Tag key={t} name={t} />)}</div>
+                <div className="tl__body">
+                  <div className="tl__main">
+                    <ul className="tl__points" aria-label="Key contributions">
+                      {job.points.slice(0, VISIBLE_POINTS).map((p) => <li key={p}>{p}</li>)}
+                    </ul>
+                    {rest.length > 0 && (
+                      <details className="tl__more">
+                        <summary>Show {rest.length} more contribution{rest.length > 1 ? 's' : ''}</summary>
+                        <ul className="tl__points">{rest.map((p) => <li key={p}>{p}</li>)}</ul>
+                      </details>
+                    )}
+                    <div className="tag-list">{job.tags.map((t) => <Tag key={t} name={t} />)}</div>
+                  </div>
+                  <ul className="tl__results" aria-label="Impact">
+                    {job.results.map((r) => (
+                      <li key={r.value + r.label}><strong>{r.value}</strong><span>{r.label}</span></li>
+                    ))}
+                  </ul>
+                </div>
               </article>
             </Reveal>
           );

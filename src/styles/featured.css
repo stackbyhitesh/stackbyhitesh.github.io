@@ -13,10 +13,15 @@
 @media (hover: hover) { .tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); } }
 .skillstrip__sep { display: none; align-self: stretch; width: 1px; background: var(--line-strong); }
 @media (min-width: 75rem) { .skillstrip__sep { display: block; height: 76px; align-self: center; } }
+@media (max-width: 74.99rem) {
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .skillstrip .tiles + .skillstrip__sep + .tiles { grid-template-columns: repeat(5, 1fr); }
+  .tile { width: auto; aspect-ratio: auto; height: 96px; }
+}
 @media (max-width: 30rem) {
   .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .tiles + .skillstrip__sep + .tiles { grid-template-columns: repeat(5, 1fr); gap: 6px; }
-  .tile { width: auto; aspect-ratio: 1 / 1.05; gap: 7px; font-size: .68rem; }
+  .tile { width: auto; height: auto; aspect-ratio: 1 / 1.05; gap: 7px; font-size: .68rem; }
   .tile svg { width: 24px; height: 24px; }
 }
 
