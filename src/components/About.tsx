@@ -1,4 +1,4 @@
-import photo from '../assets/hitesh-themed.jpg';
+import photo from '../assets/hitesh-themed-themed.jpg';
 import Icon from './icons';
 import Reveal, { stagger } from './Reveal';
 import Section, { SectionHead } from './Section';
@@ -14,6 +14,22 @@ export default function About() {
     <Section id="about">
       <SectionHead title="Full-stack delivery, with a performance mindset" lead="Who I am and how I work" />
       <div className="about">
+        <Reveal as="aside" className="about__photo">
+          <div className="about__arch">
+            <img src={photo} alt="Hitesh Chaudhari, senior full-stack software engineer in Bengaluru" width="460" height="575" loading="lazy" decoding="async" />
+          </div>
+          <div className="about__card">
+            <span className="about__status"><span className="status-dot" aria-hidden="true" />{profile.status}</span>
+            <span className="about__name">{profile.name}</span>
+            <span className="about__role">Senior Software Engineer · Tech Lead</span>
+            <span className="about__loc"><Icon name="home" size={14} />{profile.location}, from {profile.hometown}</span>
+            <dl className="about__facts">
+              <div><dt>{experience.years}+</dt><dd>years of experience</dd></div>
+              {badges.slice(0, 2).map(([n, label]) => (
+                <div key={label}><dt>{n}</dt><dd>{label}</dd></div>
+              ))}
+            </dl>
+          </div>
         <Reveal as="aside" className="about__photo">
           <div className="about__arch">
             <img src={photo} alt="Hitesh Chaudhari, senior full-stack software engineer in Bengaluru" width="460" height="575" loading="lazy" decoding="async" />
